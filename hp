@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNITY | 声と記憶を、家族へ。</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --warm-white: #fffdf9;
+    --amber: #c8853a;
+    --amber-light: #e8a85a;
+    --amber-pale: #f5debb;
+    --brown: #7a4f2d;
+    --brown-deep: #4a2f18;
+    --text: #3a2a1a;
+    --text-light: #8a7060;
+    --gold: #d4a853;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(253,246,236,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,133,58,0.15);
+  }
+  .nav-logo {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--brown-deep);
+    letter-spacing: 0.12em;
+  }
+  .nav-logo span { color: var(--amber); }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    transition: color 0.3s;
+  }
+  nav ul a:hover { color: var(--amber); }
+  .nav-cta {
+    background: var(--amber);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 24px;
+    font-weight: 400 !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--brown) !important; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 80px 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 75% 40%, rgba(212,168,83,0.13) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 70%, rgba(200,133,58,0.08) 0%, transparent 60%);
+  }
+  .hero-rings {
+    position: absolute; right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px; opacity: 0.18;
+  }
+  .hero-rings circle {
+    fill: none; stroke: var(--amber);
+    animation: ringPulse 6s ease-in-out infinite;
+  }
+  .hero-rings circle:nth-child(2) { animation-delay: 1.5s; }
+  .hero-rings circle:nth-child(3) { animation-delay: 3s; }
+  @keyframes ringPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.03); }
+  }
+  .hero-content {
+    position: relative; max-width: 640px;
+    animation: fadeUp 1s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--amber-pale); color: var(--brown);
+    font-size: 12px; letter-spacing: 0.15em;
+    padding: 6px 18px; border-radius: 20px; margin-bottom: 32px;
+    border: 1px solid rgba(200,133,58,0.3);
+  }
+  .hero h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 500; line-height: 1.5;
+    color: var(--brown-deep); margin-bottom: 28px; letter-spacing: 0.04em;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--amber);
+    position: relative; display: inline-block;
+  }
+  .hero h1 em::after {
+    content: ''; position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 2px; background: var(--amber-light); border-radius: 2px;
+  }
+  .hero p {
+    font-size: 16px; line-height: 2; color: var(--text-light);
+    margin-bottom: 48px; max-width: 500px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--amber); color: #fff;
+    padding: 16px 36px; border-radius: 40px;
+    text-decoration: none; font-size: 15px; letter-spacing: 0.06em;
+    transition: all 0.3s; box-shadow: 0 4px 20px rgba(200,133,58,0.35);
+  }
+  .btn-primary:hover {
+    background: var(--brown); transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(200,133,58,0.4);
+  }
+  .btn-secondary {
+    color: var(--brown); padding: 16px 30px; border-radius: 40px;
+    text-decoration: none; font-size: 15px; letter-spacing: 0.06em;
+    border: 1.5px solid var(--amber-pale); transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--amber); background: rgba(200,133,58,0.06); }
+
+  section { padding: 100px 80px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.25em; color: var(--amber);
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(26px, 3vw, 40px); font-weight: 500;
+    color: var(--brown-deep); line-height: 1.6; margin-bottom: 20px; letter-spacing: 0.04em;
+  }
+  .section-sub { font-size: 15px; line-height: 2; color: var(--text-light); max-width: 560px; }
+
+  .about {
+    background: var(--warm-white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual { position: relative; height: 420px; }
+  .sound-wave {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .wave-bar {
+    width: 5px; border-radius: 4px;
+    background: linear-gradient(to top, var(--amber), var(--amber-light));
+    animation: wave 1.4s ease-in-out infinite;
+  }
+  .wave-bar:nth-child(1)  { height: 30px;  animation-delay: 0s; }
+  .wave-bar:nth-child(2)  { height: 60px;  animation-delay: 0.1s; }
+  .wave-bar:nth-child(3)  { height: 100px; animation-delay: 0.2s; }
+  .wave-bar:nth-child(4)  { height: 150px; animation-delay: 0.3s; }
+  .wave-bar:nth-child(5)  { height: 200px; animation-delay: 0.4s; }
+  .wave-bar:nth-child(6)  { height: 240px; animation-delay: 0.5s; }
+  .wave-bar:nth-child(7)  { height: 200px; animation-delay: 0.4s; }
+  .wave-bar:nth-child(8)  { height: 150px; animation-delay: 0.3s; }
+  .wave-bar:nth-child(9)  { height: 100px; animation-delay: 0.2s; }
+  .wave-bar:nth-child(10) { height: 60px;  animation-delay: 0.1s; }
+  .wave-bar:nth-child(11) { height: 30px;  animation-delay: 0s; }
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  .about-quote {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: white; border-left: 3px solid var(--amber);
+    padding: 18px 24px; border-radius: 0 12px 12px 0; white-space: nowrap;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    font-family: 'Shippori Mincho', serif; font-size: 15px; color: var(--brown-deep);
+  }
+
+  .how { text-align: center; }
+  .how .section-sub { margin: 0 auto 64px; }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 32px; margin-top: 64px; position: relative;
+  }
+  .steps::before {
+    content: ''; position: absolute; top: 40px; left: 12%; right: 12%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--amber-pale), var(--amber-pale), transparent);
+  }
+  .step { position: relative; padding: 0 16px; animation: fadeUp 0.8s ease both; }
+  .step:nth-child(2) { animation-delay: 0.15s; }
+  .step:nth-child(3) { animation-delay: 0.3s; }
+  .step:nth-child(4) { animation-delay: 0.45s; }
+  .step-num {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--cream); border: 2px solid var(--amber-pale);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    font-family: 'Shippori Mincho', serif; font-size: 28px; color: var(--amber);
+    position: relative; z-index: 1; transition: all 0.3s;
+  }
+  .step:hover .step-num { background: var(--amber); color: white; border-color: var(--amber); transform: scale(1.1); }
+  .step h3 { font-family: 'Shippori Mincho', serif; font-size: 18px; color: var(--brown-deep); margin-bottom: 12px; font-weight: 500; }
+  .step p { font-size: 13px; color: var(--text-light); line-height: 1.9; }
+
+  .plans { background: var(--warm-white); }
+  .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; }
+  .plan-card {
+    background: white; border-radius: 20px; padding: 40px 32px;
+    border: 1.5px solid var(--amber-pale); transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .plan-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--amber), var(--amber-light));
+    transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+  }
+  .plan-card:hover::before { transform: scaleX(1); }
+  .plan-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(200,133,58,0.15); border-color: var(--amber-light); }
+  .plan-card.featured { background: linear-gradient(145deg, var(--brown-deep), var(--brown)); border-color: transparent; color: white; }
+  .plan-card.featured::before { background: linear-gradient(to right, var(--gold), #f0c060); }
+  .plan-tag {
+    display: inline-block; font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; padding: 4px 14px; border-radius: 12px;
+    background: var(--amber-pale); color: var(--brown); margin-bottom: 24px;
+  }
+  .plan-card.featured .plan-tag { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); }
+  .plan-name { font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 700; color: var(--brown-deep); margin-bottom: 8px; }
+  .plan-card.featured .plan-name { color: white; }
+  .plan-price { font-size: 36px; font-family: 'Shippori Mincho', serif; color: var(--amber); font-weight: 700; margin-bottom: 4px; }
+  .plan-card.featured .plan-price { color: var(--gold); }
+  .plan-price span { font-size: 15px; font-weight: 400; }
+  .plan-desc { font-size: 13px; color: var(--text-light); margin-bottom: 28px; line-height: 1.8; }
+  .plan-card.featured .plan-desc { color: rgba(255,255,255,0.65); }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .plan-features li { font-size: 13px; color: var(--text); display: flex; align-items: flex-start; gap: 10px; line-height: 1.6; }
+  .plan-card.featured .plan-features li { color: rgba(255,255,255,0.8); }
+  .plan-features li::before { content: '✓'; color: var(--amber); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .plan-card.featured .plan-features li::before { color: var(--gold); }
+
+  .voice { text-align: center; position: relative; overflow: hidden; }
+  .voice-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(212,168,83,0.07) 0%, transparent 70%); }
+  .voice-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; position: relative; }
+  .voice-card { background: white; border-radius: 16px; padding: 36px 28px; border: 1px solid var(--amber-pale); text-align: left; transition: all 0.3s; }
+  .voice-card:hover { box-shadow: 0 12px 36px rgba(200,133,58,0.12); transform: translateY(-4px); }
+  .voice-icon { font-size: 28px; margin-bottom: 16px; }
+  .voice-quote { font-family: 'Shippori Mincho', serif; font-size: 15px; color: var(--brown-deep); line-height: 1.9; margin-bottom: 20px; font-weight: 500; }
+  .voice-from { font-size: 12px; color: var(--text-light); letter-spacing: 0.05em; }
+
+  .contact {
+    background: linear-gradient(135deg, var(--brown-deep) 0%, #6a3a1a 100%);
+    color: white; text-align: center; position: relative; overflow: hidden;
+  }
+  .contact-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(212,168,83,0.15) 0%, transparent 60%); }
+  .contact .section-label { color: var(--gold); }
+  .contact .section-title { color: white; }
+  .contact .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 48px; }
+  .contact-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-gold {
+    background: var(--gold); color: var(--brown-deep);
+    padding: 18px 44px; border-radius: 40px; text-decoration: none;
+    font-size: 16px; font-weight: 500; letter-spacing: 0.06em;
+    transition: all 0.3s; box-shadow: 0 4px 20px rgba(212,168,83,0.4);
+  }
+  .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(212,168,83,0.5); }
+  .btn-outline-white {
+    color: rgba(255,255,255,0.85); padding: 18px 36px; border-radius: 40px;
+    text-decoration: none; font-size: 16px; letter-spacing: 0.06em;
+    border: 1.5px solid rgba(255,255,255,0.25); transition: all 0.3s;
+  }
+  .btn-outline-white:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.08); }
+
+  footer { background: var(--brown-deep); color: rgba(255,255,255,0.4); text-align: center; padding: 32px; font-size: 12px; letter-spacing: 0.08em; }
+  footer strong { color: rgba(255,255,255,0.7); font-weight: 400; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    section { padding: 72px 28px; }
+    .hero { padding: 100px 28px 60px; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .about-visual { height: 260px; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .steps::before { display: none; }
+    .plans-grid { grid-template-columns: 1fr; }
+    .voice-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">UNI<span>T</span>Y</div>
+  <ul>
+    <li><a href="#about">UNITYとは</a></li>
+    <li><a href="#how">サービスの流れ</a></li>
+    <li><a href="#plans">料金プラン</a></li>
+    <li><a href="#voice">お客様の声</a></li>
+    <li><a href="#contact" class="nav-cta">お問い合わせ</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <svg class="hero-rings" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="120" stroke-width="1"/>
+    <circle cx="300" cy="300" r="200" stroke-width="1"/>
+    <circle cx="300" cy="300" r="280" stroke-width="0.5"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-badge">🎵 高齢者施設向け録音サービス</div>
+    <h1>おじいちゃんの声が、<br><em>宝物</em>になる日。</h1>
+    <p>UNITYは、介護施設で暮らすご高齢者の歌声・語り・生きた記憶を<br>
+    プロ品質で録音し、ご家族への「音のアルバム」としてお届けします。</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">無料でご相談する</a>
+      <a href="#plans" class="btn-secondary">料金プランを見る</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="sound-wave">
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div>
+    </div>
+    <div class="about-quote">「あのときの声に、もう一度会えた。」</div>
+  </div>
+  <div class="about-text">
+    <div class="section-label">About UNITY</div>
+    <h2 class="section-title">声は、消えない<br>贈りものになる。</h2>
+    <p class="section-sub">
+      年をとっても、歌が好きな人はたくさんいます。<br>
+      その歌声、その笑い声、その「ありがとう」——<br>
+      UNITYはその声を、音楽としてきちんと残します。<br><br>
+      誕生日に、お盆に、大切な記念日に。<br>
+      ご家族の手元に届く「音のアルバム」は、<br>
+      言葉では伝えきれない愛そのものです。
+    </p>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">サービスの流れ</h2>
+  <p class="section-sub">施設様へのご負担は最小限。<br>打ち合わせから納品まで、すべてお任せください。</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>ご相談・打ち合わせ</h3>
+      <p>施設の担当者様とご要望をお伺いします。録音内容・日程・ご予算を一緒に決めましょう。</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>施設へ訪問・録音</h3>
+      <p>専用機材を持参し、ご入居者様が気持ちよく歌えるよう丁寧にサポートしながら録音します。</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>編集・音源仕上げ</h3>
+      <p>録音データをプロの技術で丁寧に編集。聴きやすく、心に残る仕上がりにします。</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>納品・お届け</h3>
+      <p>CD・データ・QRコードなど、ご家族が受け取りやすい形式でお届けします。</p>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="section-label">Plans</div>
+  <h2 class="section-title">料金プラン</h2>
+  <p class="section-sub">施設規模やご要望に合わせて、3つのプランをご用意しています。</p>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <div class="plan-tag">LIGHT</div>
+      <div class="plan-name">ライトプラン</div>
+      <div class="plan-price">¥30,000<span>〜</span></div>
+      <p class="plan-desc">まずは試してみたい施設様に。<br>少人数での録音体験です。</p>
+      <ul class="plan-features">
+        <li>録音セッション 1回（最大5名）</li>
+        <li>歌唱録音（既存楽曲）</li>
+        <li>音源データ納品（MP3）</li>
+        <li>簡易ジャケット制作</li>
+      </ul>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-tag">STANDARD ★人気</div>
+      <div class="plan-name">スタンダード</div>
+      <div class="plan-price">¥80,000<span>〜</span></div>
+      <p class="plan-desc">施設全体のイベントとして。<br>ご家族への贈り物に最適なプランです。</p>
+      <ul class="plan-features">
+        <li>録音セッション 2回（最大20名）</li>
+        <li>歌唱・語り・インタビュー録音</li>
+        <li>CD制作（人数分）＋データ納品</li>
+        <li>フォトブック風ジャケット</li>
+        <li>QRコード付きデジタル配信</li>
+      </ul>
+    </div>
+    <div class="plan-card">
+      <div class="plan-tag">PREMIUM</div>
+      <div class="plan-name">プレミアム</div>
+      <div class="plan-price">¥180,000<span>〜</span></div>
+      <p class="plan-desc">オリジナル楽曲まで制作。<br>施設の「歌」をゼロから作ります。</p>
+      <ul class="plan-features">
+        <li>録音セッション 複数回（人数無制限）</li>
+        <li>オリジナル楽曲制作（作詞・作曲）</li>
+        <li>施設オリジナルソング仕上げ</li>
+        <li>CD・DVD制作＋データ納品</li>
+        <li>完成披露イベントのサポート</li>
+        <li>QRコード付きデジタル配信</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="voice" id="voice">
+  <div class="voice-bg"></div>
+  <div class="section-label">Voices</div>
+  <h2 class="section-title">お客様・ご家族の声</h2>
+  <p class="section-sub">実際に体験された施設の方、ご家族からいただいた感想です。</p>
+  <div class="voice-cards">
+    <div class="voice-card">
+      <div class="voice-icon">🎙️</div>
+      <p class="voice-quote">「母がこんなに楽しそうに歌っている姿を初めて見ました。CDを聴くたびに泣いてしまいます」</p>
+      <div class="voice-from">— ご家族様 / 80代女性の娘さん</div>
+    </div>
+    <div class="voice-card">
+      <div class="voice-icon">🏥</div>
+      <p class="voice-quote">「レクリエーションの一環として依頼しましたが、入居者の方々の表情が全然違いました。また来年もお願いしたいです」</p>
+      <div class="voice-from">— 介護施設 担当職員様</div>
+    </div>
+    <div class="voice-card">
+      <div class="voice-icon">🎵</div>
+      <p class="voice-quote">「父は認知症が進んでいましたが、好きな歌を歌い始めると目が輝いていました。あの声がずっと残ってよかった」</p>
+      <div class="voice-from">— ご家族様 / 90代男性の息子さん</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-bg"></div>
+  <div class="section-label">Contact</div>
+  <h2 class="section-title" style="color:white;">まずは、お気軽にご相談ください。</h2>
+  <p class="section-sub">
+    「うちの施設でもできる？」「予算が少ないけど…」<br>
+    どんな小さな疑問でも、ていねいにお答えします。
+  </p>
+  <div class="contact-btns">
+    <a href="tel:08013574116" class="btn-gold">📞 080-1357-4116</a>
+    <a href="mailto:unity.miyakonojo@gmail.com" class="btn-outline-white">✉️ unity.miyakonojo@gmail.com</a>
+  </div>
+  <p style="color:rgba(255,255,255,0.35); font-size:12px; margin-top:32px; letter-spacing:0.08em; position:relative;">
+    対応エリア：宮崎県内を中心に対応しております
+  </p>
+</section>
+
+<footer>
+  <strong>UNITY</strong> — 声と記憶を、家族へ。<br>
+  <span style="margin-top:6px; display:inline-block;">© 2025 UNITY All rights reserved.</span>
+</footer>
+
+</body>
+</html>
